@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function(){
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+</script>
+ 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AURA — Fashion Store</title>
@@ -80,26 +86,41 @@ const STORE = {
  oldPrice: 399,
  productInfo: "Premium-look floral print • Short kurti • Party & college wear",
  photoUrl: "", // Example: "https://your-image-url.com/product.jpg"
- whatsapp: "917811929089", // Put your WhatsApp number here, e.g. 919876543210
-};
-/* ============================================================= */
+ <script>
+function sendOrder() {
+  const size = document.getElementById("size") ? document.getElementById("size").value : '';
+  const colour = document.getElementById("colour") ? document.getElementById("colour").value : '';
+  const name = document.getElementById("name") ? document.getElementById("name").value : '';
+  const mobile = document.getElementById("phone") ? document.getElementById("phone").value : '';
+  const address = document.getElementById("address") ? document.getElementById("address").value : '';
+  const pincode = document.getElementById("pin") ? document.getElementById("pin").value : '';
+  const quantity = document.getElementById("qty") ? document.getElementById("qty").value : '';
 
-document.getElementById("brand").textContent=STORE.brand;
-document.getElementById("tagline").textContent=STORE.tagline;
-document.getElementById("heroTitle").textContent=STORE.heroTitle;
-document.getElementById("heroText").textContent=STORE.heroText;
-document.getElementById("productName").textContent=STORE.productName;
-document.getElementById("price").textContent=STORE.price;
-document.getElementById("oldPrice").textContent=STORE.oldPrice?"₹"+STORE.oldPrice:"";
-document.getElementById("productInfo").textContent=STORE.productInfo;
-document.getElementById("footer").textContent="© 2026 "+STORE.brand+" • All rights reserved";
-if(STORE.photoUrl){document.getElementById("photoBox").innerHTML='<img src="'+STORE.photoUrl+'" alt="'+STORE.productName+'">';}
-function v(id){return document.getElementById(id).value.trim();}
-function makeOrder(){const q=Number(v("qty")||1);return `NEW ORDER\n\nStore: ${STORE.brand}\nProduct: ${STORE.productName}\nSize: ${v("size")}\nColour: ${v("color")}\nQuantity: ${q}\nCustomer: ${v("name")}\nMobile: ${v("phone")}\nAddress: ${v("address")}\nPIN: ${v("pin")}\nPayment: Cash on Delivery\nTotal: ₹${STORE.price*q}`;}
-function valid(){if(!v("size")||!v("color")||!v("name")||!v("phone")||!v("address")||!v("pin")){alert("Please fill all required details.");return false}if(!/^[0-9]{10}$/.test(v("phone"))){alert("Enter a valid 10-digit mobile number.");return false}if(!/^[0-9]{6}$/.test(v("pin"))){alert("Enter a valid 6-digit PIN.");return false}return true}
-function sendOrder(){if(!valid())return;if(STORE.whatsapp.includes("X")){alert("First add your WhatsApp number in the CUSTOMIZE section.");return}window.open("https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(makeOrder()),"_blank")}
-async function copyOrder(){if(!valid())return;await navigator.clipboard.writeText(makeOrder());document.getElementById("success").style.display="block";setTimeout(()=>document.getElementById("success").style.display="none",2500)}
-document.getElementById("qty").addEventListener("change",()=>document.getElementById("total").textContent=STORE.price*Number(v("qty")||1));
+  if (!name || !mobile || !address || !pincode) {
+      alert("Please fill in all required fields.");
+      return;
+  }
+
+  const templateParams = {
+      from_name: name,template_sf8dv8r
+      size: size,
+      colour: colour,
+      mobile: mobile,
+      address: address,
+      pin: pincode,
+      qty: quantity
+  };
+
+  emailjs.send('service_yqqsdtq', templateParams)
+      .then(function(response) {
+         alert("Order placed successfully!");
+         document.querySelector('.success').style.display = 'block';
+      }, function(error) {
+         alert("Failed to send order. Please try again.");
+      });
+}
+</script>
+
 </script>
 </body>
 </html>
