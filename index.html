@@ -65,7 +65,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:35px 20px}
 <div class="row"><div><label>PIN Code *</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"></div>
 <div><label>Quantity</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
 <div class="total">Payment: <b>Cash on Delivery</b><br>Total: <b>₹<span id="total">299</span></b></div>
-<button class="primary" onclick="sendOrder()">Place Order</button>
+<button class="primary" onclick="sendOrder(); return false;">Place Order</button>
 <button class="secondary" onclick="copyOrder()">Copy Order Details</button>
 <div class="success" id="success">Order details copied.</div>
 <div class="note">Your details are sent to the store through WhatsApp when you place the order. Replace the WhatsApp number in the customization section before publishing.</div>
